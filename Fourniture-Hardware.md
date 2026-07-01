@@ -22,6 +22,7 @@ L'ensemble du matériel nécessaire (monté) incluant:
 
 <div align="center"><img width="300" height="320" alt="3D_PCB1_2026-06-16(1)" src="https://github.com/user-attachments/assets/7f8c4227-1148-4810-a781-6076ae497ba3" /></div>
 
+## Autres équipements constituant du SmartCharger
 > ⚠️ L’équipement **SmartCharger** est une carte à pluger sur les borniers de l'équippement ET3K. 
 
 <div align="center"><img width="973" height="626" alt="SmartCharger" src="https://github.com/user-attachments/assets/f72fbf5d-9891-49cb-9498-30be793321af" /></div>
