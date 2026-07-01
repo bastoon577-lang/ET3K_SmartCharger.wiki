@@ -35,5 +35,17 @@ Il sera à votre charge la fourniture du matériel complet pour créer votre sta
 * La protection magnétothermique
 * Le câble avec le connecteur type2
 
+## BOM
+Les composants nécessaires sont les suivants:
+| Composant | Référence | Quantité | 
+| :--- | :--- | :--- |
+| ESP-01 | ESP-01 | 1 |
+| Bornier enfichable | 971-SLR-THR | 9 |
+| Pin Header | 2x4 | 1 |
+| Alimentation DC/DC 5Vdc/3V3 | AMS1117 | 1 |
+| Micro-Interrupteur | Tactile B3F-1020 | 1 |
+| Convertisseur UART/RS485 | MAX3485 | 1 |
+
+
 
 #### Auteur : *Sébastien DALIGAULT*. 
