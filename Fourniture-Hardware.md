@@ -1,14 +1,16 @@
-Je peux vous fournir le matériel nécessaire, rentrez en contact avec moi [mail](mailto:bastoon577@gmail.com) avec l'objet `[HARDWARE]` pour faire votre demande; je définie différents packages exposés ci-dessous:
+Je peux vous fournir le matériel nécessaire, rentrez en contact avec moi [mail](mailto:bastoon577@gmail.com) avec l'objet `[HARDWARE SMARTCHARGER]` pour faire votre demande; je définie différents packages exposés ci-dessous:
+
+**L'ESP01 sera flashé avec la dernière release en date dans l'esemble des package.**
 
 # Package 1 (1€)
 
-Le PCB uniquement (sans les composants).
+Le PCB uniquement (**sans les composants**).
 
 <div align="center"><img width="300" height="320" alt="3D_PCB1_2026-06-16" src="https://github.com/user-attachments/assets/7c101d19-65f5-4304-95ce-d627dfe41d54" /></div>
 
 # Package 2 (10€)
 
-L'ensemble du matériel nécessaire (non monté) incluant:
+L'ensemble du matériel nécessaire (**avec les composants non montés**) incluant:
  * Le PCB,
  * Les composants.
 
@@ -16,7 +18,7 @@ L'ensemble du matériel nécessaire (non monté) incluant:
 
 # Package 3 (40€)
 
-L'ensemble du matériel nécessaire (monté) incluant:
+L'ensemble du matériel nécessaire (**avec les composants montés**) incluant:
  * Le PCB,
  * Les composants.
 
