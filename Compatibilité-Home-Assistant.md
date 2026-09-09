@@ -11,11 +11,11 @@ Je vous donne donc ici les moyens d'effectuer la migration sans avoir à flasher
 
 *******
 Table des matières
- 1. [Installer le SmartCharger sur votre réseau]() 
- 2. [Installation de ESPHome]()
- 3. [Génération du firmware]()
- 4. [Migration vers le firmware Home Assistant par OTA]()
- 5. [Re-migration vers un SmartCharger_vx-xx-xx par OTA]()
+ 1. [Installer le SmartCharger sur votre réseau](https://github.com/bastoon577-lang/ET3K_SmartCharger/wiki/Compatibilit%C3%A9-Home-Assistant#installer-le-smartcharger-sur-votre-r%C3%A9seau) 
+ 2. [Installation de ESPHome](https://github.com/bastoon577-lang/ET3K_SmartCharger/wiki/Compatibilit%C3%A9-Home-Assistant/#installation-de-esphome)
+ 3. [Génération du firmware](https://github.com/bastoon577-lang/ET3K_SmartCharger/wiki/Compatibilit%C3%A9-Home-Assistant#g%C3%A9n%C3%A9ration-du-firmware)
+ 4. [Migration vers le firmware Home Assistant par OTA](https://github.com/bastoon577-lang/ET3K_SmartCharger/wiki/Compatibilit%C3%A9-Home-Assistant/#migration-vers-le-firmware-home-assistant-par-ota)
+ 5. [Re-migration vers un SmartCharger_vx-xx-xx par OTA](https://github.com/bastoon577-lang/ET3K_SmartCharger/wiki/Compatibilit%C3%A9-Home-Assistant/#re-migration-vers-un-smartcharger_vx-xx-xx-par-ota)
 *******
 
 ## Installer le SmartCharger sur votre réseau
