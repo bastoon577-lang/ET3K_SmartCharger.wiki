@@ -412,7 +412,7 @@ Ce fichier YAML reflète le fonctionnel actuel du SmartCharger et permet:
 La mise à jour du SmartCharger peut être effectuer avec [l'utilitaire OTA_Updater.exe](https://github.com/bastoon577-lang/OTA_Updater).
 <div align="center">
   <picture>
-    <img src="https://github.com/user-attachments/assets/bffdc1ac-714e-4903-89a8-02d2d4185db6"/>
+    <img src="https://github.com/user-attachments/assets/f925f9e8-f273-4497-ab10-6fd154f57456"/>
   </picture>
 </div>
 
