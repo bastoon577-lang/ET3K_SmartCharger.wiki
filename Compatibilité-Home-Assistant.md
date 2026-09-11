@@ -47,6 +47,9 @@ Générer le **firmware compatible avec Home Assistant** en utilisant l'applicat
 
 **Fichier .YAML:**
 ```
+# Board: Generic ESP8266 Board (Generic)
+# Definition: definitions/boards/generic-esp8266/manifest.yaml
+
 esphome:
   name: smartcharger
   friendly_name: smartcharger
@@ -63,6 +66,13 @@ api:
 
 ota:
   - platform: esphome
+
+# ==========================================
+#  SERVEUR WEB EMBARQUÉ
+# ==========================================
+
+web_server:
+  port: 80
 
 wifi:
   ssid: !secret wifi_ssid
@@ -89,18 +99,17 @@ modbus_controller:
     update_interval: 2s
 
 globals:
-  # Variable d'état interne de la consigne (strictement entière en Ampères)
   - id: consigne_ampere
     type: int
-    restore_value: no
+    restore_value: true
     initial_value: '6'
   - id: borne_est_verrouillee
     type: bool
-    restore_value: no
+    restore_value: true
     initial_value: 'false'
   - id: derniere_maj_tic
     type: uint32_t
-    restore_value: no
+    restore_value: false
     initial_value: '0'
 
 # --- 2. CONTRÔLES ---
@@ -111,19 +120,16 @@ number:
     name: "Courant de charge VE"
     id: consigne_modbus
     icon: "mdi:ev-station"
-    unit_of_measurement: "A"
     register_type: holding
     address: 109
     value_type: U_WORD
     min_value: 6
     max_value: 32
     step: 1
-    # À la relecture depuis le bus, on met à jour la variable globale et on retourne des Ampères entiers
     lambda: |-
       int a = (int)std::round(x * 6.0f / 1000.0f);
       id(consigne_ampere) = a;
       return (float)a;
-    # À l'écriture, on applique la formule exacte x * 1000 / 6
     write_lambda: |-
       id(consigne_ampere) = (int)std::round(x);
       return std::round(x * 1000.0f / 6.0f);
@@ -189,7 +195,8 @@ text_sensor:
       }
       int etat = (int) id(etat_borne).state;
       switch (etat) {
-        case 2: return std::string("VE déconnecté");
+        case 1: return std::string("VE déconnecté");
+        case 3: 
         case 4: return std::string("VE connecté");
         case 5: return std::string("VE en charge");
         default: return std::string("Défaut");
@@ -233,19 +240,8 @@ sensor:
     value_type: U_WORD
     on_value:
       then:
-        - text_sensor.template.publish:
-            id: statut_borne_texte
-            state: !lambda |-
-              if (id(borne_est_verrouillee)) {
-                return std::string("Bloqué");
-              }
-              int etat = (int) x;
-              switch (etat) {
-                case 2: return std::string("VE déconnecté");
-                case 4: return std::string("VE connecté");
-                case 5: return std::string("VE en charge");
-                default: return std::string("Défaut");
-              }
+        # Met à jour le text_sensor en réexécutant sa lambda (évite toute duplication)
+        - component.update: statut_borne_texte
         - lambda: |-
             static int ancien_etat = -1;
             int nouvel_etat = (int) x;
@@ -253,11 +249,9 @@ sensor:
             if (nouvel_etat == 5 && ancien_etat != 5) {
               id(consigne_ampere) = 6;
               id(consigne_modbus).make_call().set_value(6.0f).perform();
-              ESP_LOGI("CHARGEUR", "Début de charge (Statut 5) : Consigne initiale à 6 A");
             } else if (nouvel_etat != 5 && ancien_etat == 5) {
               id(consigne_ampere) = 6;
               id(consigne_modbus).make_call().set_value(6.0f).perform();
-              ESP_LOGI("CHARGEUR", "Fin de charge (Statut %d) : Consigne remise à 6 A", nouvel_etat);
             } else if (nouvel_etat != 5 && id(consigne_ampere) < 6) {
               id(consigne_ampere) = 6;
               id(consigne_modbus).make_call().set_value(6.0f).perform();
@@ -266,7 +260,6 @@ sensor:
             ancien_etat = nouvel_etat;
 
 # --- 4. RÉGULATION ET DÉLESTAGE DYNAMIQUE ---
-
 interval:
   - interval: 5s
     then:
@@ -287,7 +280,6 @@ script:
               id(commande_verrou_modbus).make_call().set_value(2).perform();
               id(borne_est_verrouillee) = true;
               id(statut_borne_texte).publish_state("Bloqué");
-              ESP_LOGI("CHARGEUR", "Hors HC (PTEC: %s) : Borne bloquée (Registre 141 -> 2)", periode.c_str());
             }
             if (id(consigne_ampere) != 6) {
               id(consigne_ampere) = 6;
@@ -298,7 +290,6 @@ script:
             if (id(borne_est_verrouillee)) {
               id(commande_verrou_modbus).make_call().set_value(1).perform();
               id(borne_est_verrouillee) = false;
-              ESP_LOGI("CHARGEUR", "Déblocage borne autorisé (Registre 141 -> 1)");
 
               if ((int)id(etat_borne).state == 5 || (int)id(etat_borne).state == 4) {
                 id(consigne_ampere) = 6;
@@ -325,12 +316,10 @@ script:
           bool tic_invalide = std::isnan(iinst) || std::isnan(isousc) || isousc == 0;
           bool tic_timeout = (id(derniere_maj_tic) == 0) || ((millis() - id(derniere_maj_tic)) > 30000);
 
-          // Récupération dynamique du courant dégradé paramétré par l'utilisateur (utilisé uniquement en cas de perte TIC)
           int val_courant_degrade = (int)id(courant_degrade).state;
           if (val_courant_degrade < 6) val_courant_degrade = 6;
 
           if (tic_invalide || tic_timeout) {
-            ESP_LOGW("REGULATION", "PERTE MODULE TIC ! -> Consigne basculée en mode dégradé (%d A)", val_courant_degrade);
             if (id(consigne_ampere) != val_courant_degrade) {
               id(consigne_ampere) = val_courant_degrade;
               id(consigne_modbus).make_call().set_value((float)val_courant_degrade).perform();
@@ -340,7 +329,6 @@ script:
 
           // --- SÉCURITÉ URGENCE STRICTE : SURCHARGE SEUIL HAUT (IINST >= ISOUSC + 5A) ---
           if (iinst >= (isousc + 5.0f)) {
-            ESP_LOGW("DÉLESTAGE", "URGENCE : IINST >= ISOUSC+5 -> Consigne ramenée immédiatement au minimum de sécurité (6 A)");
             if (id(consigne_ampere) != 6) {
               id(consigne_ampere) = 6;
               id(consigne_modbus).make_call().set_value(6.0f).perform();
@@ -363,7 +351,6 @@ script:
           // --- ASSERVISSEMENT DE LA MONTEE / DESCENTE ---
           if (available_current < -BIG_GAP_GRID_CURRENT) {
             current_charge = MINIMAL_CHARGE_CURRENT;
-            ESP_LOGW("REGULATION", "Surcharge importante -> Repli à 6 A");
           } 
           else if (available_current < NULL_GAP_GRID_CURRENT) {
             if (current_charge > MINIMAL_CHARGE_CURRENT) {
@@ -371,7 +358,7 @@ script:
             }
           } 
           else if (available_current == NULL_GAP_GRID_CURRENT) {
-            ESP_LOGD("REGULATION", "Équilibre atteint");
+            // Ne rien faire
           } 
           else if (available_current < BIG_GAP_GRID_CURRENT) {
             if (current_charge < MAXIMAL_CHARGE_CURRENT) {
@@ -395,7 +382,6 @@ script:
           if (current_charge != id(consigne_ampere)) {
             id(consigne_ampere) = current_charge;
             id(consigne_modbus).make_call().set_value((float)current_charge).perform();
-            ESP_LOGI("RAMPE", "Nouvelle consigne transmise à la borne : %d A", current_charge);
           }
 ```
 
