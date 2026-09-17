@@ -74,6 +74,8 @@ ota:
 web_server:
   port: 80
 
+captive_portal:
+
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
