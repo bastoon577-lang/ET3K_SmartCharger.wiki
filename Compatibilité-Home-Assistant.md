@@ -57,8 +57,9 @@ esphome:
 esp8266:
   board: esp01_1m
 
+# logger désactivé sur le port série car GPIO3 (RX) sert a la communication ETEK
 logger:
-  baud_rate: 0 # Désactive les logs sur le port série (utilisé par le RS485)
+  baud_rate: 0 # Désactive l'écriture sur le port série (RX/TX)
 
 api:
   encryption:
@@ -93,10 +94,11 @@ uart:
 modbus:
   id: modbus_bus
   uart_id: uart_modbus
+  flow_control_pin: GPIO0 # Placé sous modbus (gère le DE/RE du MAX485)
 
 modbus_controller:
   - id: borne_charge
-    address: 0x01
+    address: 255
     modbus_id: modbus_bus
     update_interval: 2s
 
@@ -136,14 +138,14 @@ number:
       id(consigne_ampere) = (int)std::round(x);
       return std::round(x * 1000.0f / 6.0f);
 
-  # Registre Modbus 141 : Commandes de déblocage (1) / blocage (2)
+  # Registre Modbus 89 : Commandes de déblocage (1) / blocage (2)
   - platform: modbus_controller
     modbus_controller_id: borne_charge
     name: "Commande verrouillage borne"
     id: commande_verrou_modbus
     internal: true
     register_type: holding
-    address: 141
+    address: 89
     value_type: U_WORD
 
   # Curseur : Courant limite de charge (Cible MAX)
@@ -242,7 +244,6 @@ sensor:
     value_type: U_WORD
     on_value:
       then:
-        # Met à jour le text_sensor en réexécutant sa lambda (évite toute duplication)
         - component.update: statut_borne_texte
         - lambda: |-
             static int ancien_etat = -1;
@@ -385,6 +386,32 @@ script:
             id(consigne_ampere) = current_charge;
             id(consigne_modbus).make_call().set_value((float)current_charge).perform();
           }
+
+# ==========================================
+#  BOUTON DE RESET WI-FI SUR GPIO0
+# ==========================================
+
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: GPIO2
+      mode:
+        input: true
+        pullup: false
+      inverted: false
+    name: "Bouton Reset Wifi"
+    internal: true
+    on_press:
+      then:
+        - lambda: |-
+            esphome::wifi::global_wifi_component->save_wifi_sta("", "");
+        - button.press: reboot_button
+
+button:
+  - platform: restart
+    id: reboot_button
+    name: "Redémarrer"
+    internal: true
 ```
 
 Ce fichier YAML reflète le fonctionnel actuel du SmartCharger et permet:
