@@ -1,15 +1,14 @@
 ## Liste du matériel
 
-| Composant | Quantité |
-| :--- | :---: |
-| **Convertisseur DC/DC** | 1 |
-| **Bouton poussoir** | 1 |
-| **Connecteur femelle 2x4** | 1 |
-| **Convertisseur RS485** | 1 |
-| **Bornier 3 points** | 1 |
-| **Connecteur mâle 3 points** | 1 |
-| **Connecteur mâle 6 points** | 1 |
-| **ESP01** | 1 |
+| Composant | Quantité | Emplacement | ATTENTION PARTICULIÈRE |
+| :--- | :---: | :---: | :---: |
+| **Convertisseur DC/DC** | 1 | J4 | |
+| **Bouton poussoir** | 1 | RESET | |
+| **Connecteur femelle 2x4** | 1 | J1 | |
+| **Convertisseur RS485** | 1 | J2-J3 | |
+| **Connecteur mâle 3 points** | 1 | U2 | |
+| **Connecteur mâle 6 points** | 1 | U1 | ⚠️ |
+| **ESP01** | 1 | J1 | |
 
 ## Assemblage du PCB
 
