@@ -1,22 +1,12 @@
-Je peux vous fournir le matériel nécessaire, rentrez en contact avec moi [mail](mailto:bastoon577@gmail.com) avec l'objet `[HARDWARE SMARTCHARGER]` pour faire votre demande; ou sur [mon profile LeBonCoin](https://www.leboncoin.fr/profile/026f94ab-a90c-44af-9d67-93dc10ccff26/offers) je définie différents packages exposés ci-dessous:
+Je peux vous fournir le matériel nécessaire sur [mon profile LeBonCoin](https://www.leboncoin.fr/profile/026f94ab-a90c-44af-9d67-93dc10ccff26/offers) je définie différents packages exposés ci-dessous:
 
-**L'ESP01 sera flashé avec la dernière release en date dans l'esemble des package.**
+**L'ESP01 sera flashé avec la dernière release en date dans l'ensemble des packages.**
 
-# Package 1 (1€)
-
-Le PCB uniquement (**sans les composants**).
-
-<div align="center">
-  <picture>
-    <img src="https://github.com/user-attachments/assets/7c101d19-65f5-4304-95ce-d627dfe41d54" />
-  </picture>
-</div>
-
-# Package 2 (10€)
+# Package 1 
 
 L'ensemble du matériel nécessaire (**avec les composants non montés**) incluant:
  * Le PCB,
- * Les composants.
+ * Les composants (**en sachet**).
 
 <div align="center">
   <picture>
@@ -24,11 +14,11 @@ L'ensemble du matériel nécessaire (**avec les composants non montés**) inclua
   </picture>
 </div>
 
-# Package 3 (40€)
+# Package 2
 
 L'ensemble du matériel nécessaire (**avec les composants montés**) incluant:
  * Le PCB,
- * Les composants.
+ * Les composants (**montés**).
 
 <div align="center">
   <picture>
@@ -52,15 +42,7 @@ Il sera à votre charge la fourniture du matériel complet pour créer votre sta
 * Le câble avec le connecteur type2
 
 ## BOM
-Les composants nécessaires sont les suivants:
-| Composant | Référence | Quantité | 
-| :--- | :--- | :--- |
-| ESP-01 | ESP-01 | 1 |
-| Bornier enfichable | 971-SLR-THR | 9 |
-| Pin Header | 2x4 | 1 |
-| Alimentation DC/DC 5Vdc/3V3 | AMS1117 | 1 |
-| Micro-Interrupteur | Tactile B3F-1020 | 1 |
-| Convertisseur UART/RS485 | MAX3485 | 1 |
+Les composants nécessaires sont exposés [ici](https://github.com/bastoon577-lang/ET3K_SmartCharger/wiki/Gamme-d'assemblage#liste-du-mat%C3%A9riel).
 
 
 
